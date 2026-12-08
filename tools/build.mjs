@@ -22,7 +22,8 @@ const IMAGES = {
   '73091eda2ea21cbb6ecd57d62803ad53': 'campus_aerial.jpg', '733615e9de0db7720a117387566c354e': 'desert_grid.jpg',
   '1113ec8b5709dc0d33793f39736cee91': 'aidc_render.jpg', dfc6cf8c7be04c160853ba077cd4e42c: 'etruck.jpg',
   '666cf2f5733ed8eb74751e5e87977211': 'rooftop_pv.jpg', e5a0514afe9598280e9aef5571c278be: 'logo_mark_color.png',
-  befc51504ff237bae988944593778772: 'logo_mark_dark.png', '0faea470787536dd5f2a0746d6f562ab': 'logo_full_dark.png'
+  befc51504ff237bae988944593778772: 'logo_mark_dark.png', '0faea470787536dd5f2a0746d6f562ab': 'logo_full_dark.png',
+  '34f8ac208970834829a4a2d497308902': 'logo_full_color.png'
 };
 
 function rewrite(s) {
