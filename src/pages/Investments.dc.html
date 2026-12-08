@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iMG – Select Investments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#0B1F3D;text-decoration:none}a:hover{color:#2F6063}
+.serif{font-family:'Source Serif 4',Georgia,serif}
+.eyebrow{font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#2F6063;font-weight:600}
+.chip{font:inherit;font-size:14px;padding:10px 18px;cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2A37; background: #FFFFFF">
+<dc-import name="Header" section="platform" page="investments" hint-size="100%,89px"></dc-import>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 40px 48px">
+<h1 class="serif" style="margin: 0; font-weight: 400; font-size: 60px; line-height: 1.08; color: #0B1F3D">Select Investments</h1>
+<p class="serif" style="margin: 28px 0 0; font-size: 26px; line-height: 1.45; color: #0B1F3D; max-width: 900px">A selection of projects we have invested in across our strategies and regions.</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6573; margin-right: 8px">Strategy</span>
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+<sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" onClick="{{ c.pick }}" style="background: #0B1F3D; color: #FFFFFF; border: 1px solid #0B1F3D">{{ c.label }}</button></sc-if>
+<sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" onClick="{{ c.pick }}" style="background: #FFFFFF; color: #0B1F3D; border: 1px solid #C9D0DA">{{ c.label }}</button></sc-if>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 40px 96px; display: flex; flex-direction: column; gap: 104px">
+<sc-for list="{{ shown }}" as="p" hint-placeholder-count="3">
+<sc-if value="{{ p.even }}" hint-placeholder-val="{{ true }}"><article style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<img src="{{ p.img }}" alt="{{ p.name }}" style="flex: 1 1 460px; min-width: 0; width: 100%; height: 520px; object-fit: cover; display: block">
+<div style="flex: 1 1 440px; min-width: 0">
+<div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6063; font-weight: 600">{{ p.tags }}</div>
+<h2 class="serif" style="margin: 12px 0 0; font-weight: 400; font-size: 38px; line-height: 1.15; color: #0B1F3D">{{ p.name }}</h2>
+<div class="serif" style="margin-top: 18px; font-size: 30px; color: #8A6D1F">{{ p.size }}</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px">
+<sc-for list="{{ p.points }}" as="h" hint-placeholder-count="4">
+<div style="border-top: 2px solid #0B1F3D; padding-top: 12px"><div style="font-size: 14px; font-weight: 600; color: #0B1F3D">{{ h.t }}</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #4B5563">{{ h.d }}</p></div>
+</sc-for>
+</div>
+<a href="{{ p.href }}" style="display: inline-block; margin-top: 28px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #B8962E; padding-bottom: 4px">Area of Focus: {{ p.s }} →</a>
+</div>
+</article></sc-if>
+<sc-if value="{{ p.odd }}" hint-placeholder-val="{{ false }}"><article style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 56px; align-items: center">
+<img src="{{ p.img }}" alt="{{ p.name }}" style="flex: 1 1 460px; min-width: 0; width: 100%; height: 520px; object-fit: cover; display: block">
+<div style="flex: 1 1 440px; min-width: 0">
+<div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6063; font-weight: 600">{{ p.tags }}</div>
+<h2 class="serif" style="margin: 12px 0 0; font-weight: 400; font-size: 38px; line-height: 1.15; color: #0B1F3D">{{ p.name }}</h2>
+<div class="serif" style="margin-top: 18px; font-size: 30px; color: #8A6D1F">{{ p.size }}</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px">
+<sc-for list="{{ p.points }}" as="h" hint-placeholder-count="4">
+<div style="border-top: 2px solid #0B1F3D; padding-top: 12px"><div style="font-size: 14px; font-weight: 600; color: #0B1F3D">{{ h.t }}</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #4B5563">{{ h.d }}</p></div>
+</sc-for>
+</div>
+<a href="{{ p.href }}" style="display: inline-block; margin-top: 28px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #B8962E; padding-bottom: 4px">Area of Focus: {{ p.s }} →</a>
+</div>
+</article></sc-if>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p class="serif" style="margin: 0; font-size: 22px; color: #4B5563">No investments to show in this strategy yet.</p></sc-if>
+<p style="margin: 0; font-size: 12px; line-height: 1.7; color: #5B6573">Projects shown are examples for illustration only. They are not an offer of any investment, and past projects are not a guide to future results.</p>
+</section>
+
+<dc-import name="Footer" hint-size="100%,390px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2930}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const all = [
+      { s: 'Utility BESS', href: '/site-a/FocusBESS.dc.html', img: '/_blob/a43a3367f8e4b32bcc4d3c34b9b1ffce', tags: 'Utility BESS · China · Operating', name: 'Inner Mongolia Utility BESS', size: '1,000 MW / 4,000 MWh',
+        points: [
+          { t: 'World-record capacity', d: 'The world’s first single grid-side BESS to reach 1,000 MW / 4,000 MWh, setting a new industry record for its scale.' },
+          { t: 'Extensive grid-forming technology', d: 'The system uses grid-forming (GFM) battery technology, adding active voltage formation, inertia support and oscillation suppression to conventional grid-following functions. It stabilizes grid with high renewable penetration.' },
+          { t: 'High throughput for clean power', d: 'Designed annual energy throughput of 1.2 billion kWh enables large-scale clean-energy shifting and consumption.' },
+          { t: 'How we added value', d: 'Delivered with the Group’s in-house battery technology and engineering.' }
+        ] },
+      { s: 'Microgrid', href: '/site-a/FocusMicrogrid.dc.html', img: '/_blob/1113ec8b5709dc0d33793f39736cee91', tags: 'Microgrid · China · Under Construction', name: 'Anhui AIDC Microgrid', size: '41 MW / 164 MWh',
+        points: [
+          { t: 'China’s first AIDC microgrid', d: 'A microgrid and energy infrastructure project for the AI data center campus of a leading internet company.' },
+          { t: 'Phased build-out', d: 'Battery capacity of 41 MW / 164 MWh, delivered in three phases in line with the campus roll-out.' },
+          { t: 'Clean power used on site', d: 'The campus uses hundreds of millions of kWh a year, so the batteries cycle at full power and future solar output will be used on site.' },
+          { t: 'How we added value', d: 'The Group won the project in a competitive tender and delivers it with its in-house battery and energy-management technology.' }
+        ] },
+      { s: 'Microgrid', href: '/site-a/FocusMicrogrid.dc.html', img: '/_blob/733615e9de0db7720a117387566c354e', tags: 'Microgrid · China · Under Construction', name: 'Gansu Mining Microgrid', size: '12 MWp PV + 3.15 MW / 5 MWh BESS',
+        points: [
+          { t: 'Powering a major manganese mine', d: 'A solar-plus-battery microgrid for one of China’s largest manganese ore mining and processing sites.' },
+          { t: 'Strong solar resource', d: 'The site is in a Class I solar resource area, with projected solar output of about 21 million kWh a year, reducing diesel use and energy costs.' },
+          { t: 'Stable on-site demand', d: '80 electric heavy trucks and a 7.5 MW charging and battery-swapping station provide steady demand, under a fixed-term power purchase agreement.' },
+          { t: 'How we added value', d: 'Delivered with the Group’s in-house solar, battery and energy-management technology.' }
+        ] }
+    ];
+    const cur = (this.state && this.state.f) || 'All';
+    const chips = ['All', 'Microgrid', 'Utility BESS', 'Distributed & Edge AI Data Centers'].map((label) => ({ label, on: label === cur, off: label !== cur, pick: () => this.setState({ f: label }) }));
+    const shown = (cur === 'All' ? all : all.filter((p) => p.s === cur)).map((p, i) => ({ ...p, even: i % 2 === 0, odd: i % 2 === 1 }));
+    return { chips, shown, empty: shown.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

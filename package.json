@@ -1,0 +1,10 @@
+{
+  "name": "img-website-demo",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs src/pages . assets/img"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.0"
+  }
+}
