@@ -1,11 +1,11 @@
 # iMG website – demo
 
-A static demo of the iMG website (Style A, white / classic). It is plain HTML, CSS and a little JavaScript, with no framework and no server needed.
+A static demo of the iMG website in two styles: **Style A, white / classic** (root folder) and **Style B, deep navy** (`navy/` folder, same pages and file names). It is plain HTML, CSS and a little JavaScript, with no framework and no server needed.
 
 ## View it
 
 - **Locally:** open `index.html` in a browser, or run `npx serve .` in this folder.
-- **Online:** turn on GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root). The site is then at `https://celina529.github.io/iMG-website-demo/`.
+- **Online:** turn on GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root). The white version is then at `https://celina529.github.io/iMG-website-demo/` and the navy version at `https://celina529.github.io/iMG-website-demo/navy/`.
 
 ## Pages
 
@@ -31,14 +31,14 @@ A static demo of the iMG website (Style A, white / classic). It is plain HTML, C
 
 - Each page's content is already written into its `.html` file, so it shows even with JavaScript turned off.
 - `assets/dc-lite.js` (about 7 KB) adds the interactions: the dropdown menus, the map hover cards on Local Sites, the filter tabs on News, Insights and Select Investments, and the Contact form's thank-you message.
-- The page sources are in `src/pages/*.dc.html` (one file per page, plus `Header` and `Footer`). To change text or layout, edit the source and rebuild:
+- The page sources are in `src/pages/*.dc.html` (white) and `src/pages-navy/*.dc.html` (navy), one file per page plus `Header` and `Footer`. To change text or layout, edit the source and rebuild:
 
 ```bash
 npm install
 npm run build
 ```
 
-This rewrites the `.html` files in the root folder. Images are in `assets/img/`.
+This rewrites the `.html` files in the root folder and in `navy/`. Images are in `assets/img/`.
 
 ## Placeholders still to fill in
 

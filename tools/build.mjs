@@ -9,6 +9,7 @@ const { DCLogic, createDC } = require('./dc-lite.js');
 const SRC = process.argv[2];       // folder with the page sources (*.dc.html)
 const OUT = process.argv[3];       // output folder
 const ASSETS = process.argv[4];    // local image folder
+const PREFIX = process.argv[5] || '';  // path from the pages to the site root, e.g. '../'
 
 const PAGES = {
   Home: 'index.html', About: 'about.html', Team: 'team.html', Careers: 'careers.html', Contact: 'contact.html',
@@ -29,9 +30,9 @@ const IMAGES = {
 function rewrite(s) {
   s = s.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => {
     if (!IMAGES[id]) throw new Error('missing image ' + id);
-    return 'assets/img/' + IMAGES[id];
+    return PREFIX + 'assets/img/' + IMAGES[id];
   });
-  s = s.replace(/\/site-a\/([A-Za-z]+)\.dc\.html/g, (m, n) => {
+  s = s.replace(/\/site-[a-z]+\/([A-Za-z]+)\.dc\.html/g, (m, n) => {
     if (!PAGES[n]) throw new Error('unknown page link ' + n);
     return PAGES[n];
   });
@@ -74,12 +75,12 @@ function prerender(pageName) {
 }
 
 const esc = (s) => s.replace(/<\/script/gi, '<\\/script');
-fs.mkdirSync(path.join(OUT, 'assets/img'), { recursive: true });
-for (const f of new Set(Object.values(IMAGES))) {
+fs.mkdirSync(path.join(OUT, PREFIX ? "." : "assets/img"), { recursive: true });
+if (!PREFIX) for (const f of new Set(Object.values(IMAGES))) {
   const from = path.resolve(ASSETS, f), to = path.resolve(OUT, 'assets/img', f);
   if (from !== to) fs.copyFileSync(from, to);
 }
-fs.copyFileSync(new URL('./dc-lite.js', import.meta.url), path.join(OUT, 'assets/dc-lite.js'));
+if (!PREFIX) fs.copyFileSync(new URL('./dc-lite.js', import.meta.url), path.join(OUT, 'assets/dc-lite.js'));
 
 for (const [page, file] of Object.entries(PAGES)) {
   const p = comps[page];
@@ -92,7 +93,7 @@ for (const [page, file] of Object.entries(PAGES)) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title}</title>
-<link rel="icon" href="assets/img/logo_mark_color.png">
+<link rel="icon" href="${PREFIX}assets/img/logo_mark_color.png">
 ${links.join('\n')}
 <style>
 ${styles.join('\n')}
@@ -101,7 +102,7 @@ ${styles.join('\n')}
 <body>
 <div id="app">${prerender(page)}</div>
 ${used.map((n) => `<template id="tpl-${n}">\n${comps[n].body}\n</template>`).join('\n')}
-<script src="assets/dc-lite.js"></script>
+<script src="${PREFIX}assets/dc-lite.js"></script>
 <script>
 ${used.map((n) => `DC.define(${JSON.stringify(n)}, (${esc(comps[n].code)}), ${JSON.stringify(comps[n].defaults)});`).join('\n')}
 DC.mount(${JSON.stringify(page)}, document.getElementById('app'));

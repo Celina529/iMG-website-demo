@@ -2,7 +2,9 @@
   "name": "img-website-demo",
   "private": true,
   "scripts": {
-    "build": "node tools/build.mjs src/pages . assets/img"
+    "build": "npm run build:white && npm run build:navy",
+    "build:white": "node tools/build.mjs src/pages . assets/img",
+    "build:navy": "node tools/build.mjs src/pages-navy navy assets/img ../"
   },
   "devDependencies": {
     "linkedom": "^0.18.0"

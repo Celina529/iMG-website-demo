@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #FFFFFF; background: #081A33; border-bottom: 1px solid rgba(255, 255, 255, 0.14); position: relative; z-index: 50" onMouseLeave="{{ close }}">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 20px">
+<a href="/site-b/Home.dc.html" aria-label="iMG home" style="display: flex; align-items: center; padding: 12px 0"><img src="/_blob/0faea470787536dd5f2a0746d6f562ab" alt="iMG – investing in Energy &amp; Intelligence" style="height: 64px; display: block"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: stretch; font-size: 17px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+<div style="display: flex" onMouseEnter="{{ it.open }}">
+<sc-if value="{{ it.isOpen }}" hint-placeholder-val="{{ false }}">
+<a href="{{ it.href }}" onClick="{{ it.open }}" aria-expanded="true" style="display: flex; align-items: center; gap: 10px; padding: 0 24px; min-height: 88px; background: #14315A; color: #FFFFFF; font-weight: 600; text-decoration: none">{{ it.label }}<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 6L5.5 1.5L10 6" fill="none" stroke="#FFFFFF" stroke-width="1.6"></path></svg></a>
+<div style="position: absolute; top: 100%; left: 0; right: 0; background: #0D2445; border-top: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.35)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 40px 44px; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 48px">
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #FFFFFF; max-width: 280px">{{ it.intro }}</p>
+<sc-for list="{{ it.cols }}" as="col" hint-placeholder-count="2">
+<div>
+<div style="font-size: 14px; color: #93A2B7; padding-left: 14px">{{ col.h }}</div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ col.links }}" as="m" hint-placeholder-count="3">
+<sc-if value="{{ m.cur }}" hint-placeholder-val="{{ false }}"><a href="{{ m.href }}" onMouseEnter="{{ m.hover }}" style="display: block; font-size: 17px; line-height: 1.35; color: #FFFFFF; text-decoration: none; font-weight: 600; background: #14315A; border-left: 3px solid #C9A93A; padding: 10px 14px 10px 11px">{{ m.label }}</a></sc-if>
+<sc-if value="{{ m.hl }}" hint-placeholder-val="{{ false }}"><a href="{{ m.href }}" onMouseEnter="{{ m.hover }}" style="display: block; font-size: 17px; line-height: 1.35; color: #FFFFFF; text-decoration: none; background: #14315A; padding: 10px 14px">{{ m.label }} →</a></sc-if>
+<sc-if value="{{ m.other }}" hint-placeholder-val="{{ true }}"><a href="{{ m.href }}" onMouseEnter="{{ m.hover }}" style="display: block; font-size: 17px; line-height: 1.35; color: #FFFFFF; text-decoration: none; padding: 10px 14px">{{ m.label }}</a></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ it.isActive }}" hint-placeholder-val="{{ false }}">
+<a href="{{ it.href }}" onClick="{{ it.open }}" style="display: flex; align-items: center; gap: 10px; padding: 0 24px; min-height: 88px; color: #FFFFFF; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #C9A93A">{{ it.label }}<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1L5.5 5.5L10 1" fill="none" stroke="#FFFFFF" stroke-width="1.6"></path></svg></a>
+</sc-if>
+<sc-if value="{{ it.isIdle }}" hint-placeholder-val="{{ true }}">
+<a href="{{ it.href }}" onClick="{{ it.open }}" style="display: flex; align-items: center; gap: 10px; padding: 0 24px; min-height: 88px; color: #93A2B7; text-decoration: none">{{ it.label }}<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1L5.5 5.5L10 1" fill="none" stroke="#93A2B7" stroke-width="1.6"></path></svg></a>
+</sc-if>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; padding-left: 20px">
+<a href="/site-b/Contact.dc.html" style="color: #FFFFFF; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.45); padding: 11px 20px; font-size: 14px">Contact Us</a>
+</div>
+</nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"section":{"editor":"enum","options":["home","about","platform","news","other"],"default":"home"},"page":{"editor":"text","default":""},"$preview":{"width":1440,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const section = this.props.section ?? 'home';
+    const page = this.props.page ?? '';
+    const openKey = (this.state && this.state.open) || '';
+    const hov = (this.state && this.state.hov) || '';
+    const m = (label, href, key) => { const cur = key === page; const hl = !cur && hov === label + href; return { label, href, cur, hl, other: !cur && !hl, hover: () => this.setState({ hov: label + href }) }; };
+    const defs = [
+      { key: 'about', label: 'About', href: '/site-b/About.dc.html',
+        intro: 'To be a trusted global investment partner in new energy infrastructure.',
+        cols: [
+          { h: 'Our Firm', links: [m('Who We Are', '/site-b/About.dc.html', 'about'), m('Team', '/site-b/Team.dc.html', 'team')] },
+          { h: 'Work With Us', links: [m('Careers', '/site-b/Careers.dc.html', 'careers'), m('Contact Us', '/site-b/Contact.dc.html', 'contact')] }
+        ] },
+      { key: 'platform', label: 'Investment Platform', href: '/site-b/Focus.dc.html',
+        intro: 'Investing in Energy & Intelligence.',
+        cols: [
+          { h: 'Areas of Focus', links: [m('Microgrid', '/site-b/FocusMicrogrid.dc.html', 'focus-mg'), m('Utility BESS', '/site-b/FocusBESS.dc.html', 'focus-bess'), m('Distributed & Edge AI Data Centers', '/site-b/FocusAIDC.dc.html', 'focus-aidc')] },
+          { h: 'Our Platform', links: [m('Local Sites', '/site-b/Sites.dc.html', 'sites'), m('Select Investments', '/site-b/Investments.dc.html', 'investments'), m('Value Creation', '/site-b/Value.dc.html', 'value')] }
+        ] },
+      { key: 'news', label: 'News & Insights', href: '/site-b/News.dc.html',
+        intro: 'The latest company news, project milestones and market perspectives from iMG.',
+        cols: [
+          { h: 'Newsroom', links: [m('Company News', '/site-b/News.dc.html', 'news-company'), m('Project Milestones', '/site-b/News.dc.html', 'news-milestones'), m('View All', '/site-b/News.dc.html', 'news')] },
+          { h: 'Views', links: [m('Insights', '/site-b/Insights.dc.html', 'insights')] }
+        ] }
+    ];
+    const items = defs.map((d) => {
+      const isOpen = openKey === d.key;
+      const isActive = !isOpen && section === d.key;
+      return { ...d, isOpen, isActive, isIdle: !isOpen && !isActive, open: () => this.setState({ open: d.key, hov: '' }) };
+    });
+    return { items, close: () => this.setState({ open: '', hov: '' }) };
+  }
+}
+</script>
+</body>
+</html>

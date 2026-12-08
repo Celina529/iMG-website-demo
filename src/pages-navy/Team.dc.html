@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iMG (Navy) – Team</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#081A33}
+a{color:#FFFFFF;text-decoration:none}a:hover{color:#7CC0C2}
+.serif{font-family:'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.eyebrow{font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#7CC0C2;font-weight:600}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #E6EBF2; background: #081A33">
+<dc-import name="Header" section="about" page="team" hint-size="100%,89px"></dc-import>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 40px 24px">
+<h1 class="serif" style="margin: 0; font-weight: 300; font-size: 60px; line-height: 1.08; color: #FFFFFF">Team</h1>
+<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.65; color: #B9C4D4; max-width: 760px">Our team brings together experience in infrastructure investment, energy and finance across Asia, Australia, Middle East, Africa and Europe.</p>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 40px 0">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF; border-bottom: 1px solid rgba(255, 255, 255, 0.45); padding-bottom: 16px">Investment &amp; Capital Partnership</h2>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 40px 32px">
+<sc-for list="{{ investment }}" as="m" hint-placeholder-count="8">
+<article style="flex: 1 1 250px; max-width: 286px; min-width: 0">
+<div style="height: 330px; background: #14315A; border: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center"><span class="serif" style="font-size: 40px; color: #93A2B7">{{ m.initials }}</span></div>
+<h3 class="serif" style="margin: 18px 0 0; font-weight: 500; font-size: 22px; color: #FFFFFF">{{ m.name }}</h3>
+<div style="margin-top: 6px; font-size: 13px; font-weight: 600; color: #7CC0C2">{{ m.role }}</div>
+<div style="margin-top: 4px; font-size: 13px; color: #B9C4D4">{{ m.focus }}</div>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #A3B1C4">[1–2 sentence bio]</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 40px 112px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF; border-bottom: 1px solid rgba(255, 255, 255, 0.45); padding-bottom: 16px">Portfolio Management, Legal &amp; Compliance</h2>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 40px 32px">
+<sc-for list="{{ others }}" as="m" hint-placeholder-count="2">
+<article style="flex: 1 1 250px; max-width: 286px; min-width: 0">
+<div style="height: 330px; background: #14315A; border: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center"><span class="serif" style="font-size: 40px; color: #93A2B7">{{ m.initials }}</span></div>
+<h3 class="serif" style="margin: 18px 0 0; font-weight: 500; font-size: 22px; color: #FFFFFF">{{ m.name }}</h3>
+<div style="margin-top: 6px; font-size: 13px; font-weight: 600; color: #7CC0C2">{{ m.role }}</div>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: #A3B1C4">[1–2 sentence bio]</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = (name, role, focus) => ({ name, role, focus, initials: name.split(' ').map((w) => w[0]).join('') });
+    return {
+      investment: [
+        p('Hilda Zhang', 'CEO', 'Investments & Capital Formation'),
+        p('Troy Huang', 'Investment', 'Middle East & Africa'),
+        p('Kisen Wang', 'Investment', 'Asia Pacific'),
+        p('Karen Lin', 'Investment', 'Middle East'),
+        p('Nivek Liu', 'Investment', 'Africa'),
+        p('Johnny Zhang', 'Investment', 'China'),
+        p('Jason Liu', 'Investment', 'Southeast Asia & Hong Kong'),
+        p('Celina Li', 'Investment', 'Australia')
+      ],
+      others: [
+        p('Godfrey Tse', 'Portfolio Management', ''),
+        p('Sophie Shen', 'Legal & Compliance', '')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
